@@ -79,6 +79,14 @@ ol.steps > li::before{content:counter(paso);position:absolute;left:0;top:10px;wi
 .chap-nav a.next{text-align:right}
 .chap-nav .up{flex:0 0 auto;align-self:center;font-size:.85rem}
 @media print{#progress,#toTop,.chap-nav,.toc-search,.index-page{display:none!important}}
+.badge{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:var(--code-bg);color:var(--muted);white-space:nowrap;vertical-align:middle}
+.badge.beta{border-color:var(--note);color:var(--note)}
+.badge.free{border-color:var(--good);color:var(--good)}
+.skill-card{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 18px;margin:16px 0}
+.skill-card h4{margin:0 0 4px;font-family:"JetBrains Mono",monospace;font-size:1rem}
+.skill-card .when{color:var(--muted);font-size:.9rem;margin:0 0 8px}
+.log-entry{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:18px 0}
+.log-entry h4{margin:0 0 6px}
 nav.toc li a{display:block;padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--muted)}
 nav.toc li a:hover,nav.toc li a.active{background:var(--accent-soft);color:var(--ink)}
 main{flex:1;min-width:0;padding:32px 40px 80px;max-width:860px}
@@ -176,6 +184,18 @@ footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-si
     <li><a href="#cap16">16. Tareas programadas</a></li>
     <li><a href="#cap17">17. Seguridad en el nivel 2</a></li>
     <li><a href="#cap18">18. Conectar Claude con tu GitHub</a></li>
+    <li class="toc-part">Parte III · Nivel 3</li>
+    <li><a href="#intro3">Qué hay de nuevo</a></li>
+    <li><a href="#cap19">19. Los nuevos tipos de artefacto</a></li>
+    <li><a href="#cap20">20. Artefactos que se instalan como apps</a></li>
+    <li><a href="#cap21">21. Claude dentro de Google Workspace</a></li>
+    <li><a href="#cap22">22. Habilidades a fondo</a></li>
+    <li><a href="#cap23">23. Laboratorio de habilidades</a></li>
+    <li><a href="#cap24">24. Agentes y nuevas formas de usar Claude</a></li>
+    <li><a href="#cap25">25. Elegir modelo y esfuerzo</a></li>
+    <li><a href="#cap26">26. Una guía que se actualiza sola</a></li>
+    <li class="toc-part">Complementos</li>
+    <li><a href="#bitacora">Bitácora de novedades</a></li>
     <li><a href="#apendices">Apéndices</a></li>
   </ol>
 </nav>
@@ -186,7 +206,8 @@ footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-si
   <span class="kicker">Guía práctica · Edición 2026</span>
   <h1>El Arte de Trabajar con Claude</h1>
   <p class="sub">Un manual para pasar de "hacerle preguntas a una IA" a colaborar con ella de forma profesional, honesta y eficaz.</p>
-  <p class="sub" style="margin-top:12px;font-size:1rem"><strong>Parte I</strong> · Fundamentos del trabajo con Claude &nbsp;|&nbsp; <strong>Parte II</strong> · <a href="#parte2">Claude como asistente de trabajo</a></p>
+  <p class="sub" style="margin-top:12px;font-size:1rem"><strong>Parte I</strong> · Fundamentos del trabajo con Claude &nbsp;|&nbsp; <strong>Parte II</strong> · <a href="#parte2">Claude como asistente de trabajo</a> &nbsp;|&nbsp; <strong>Parte III</strong> · <a href="#parte3">Claude como estudio de producción</a></p>
+  <p class="sub" style="margin-top:8px;font-size:.9rem">Última actualización: <time id="fecha-actualizacion" datetime="2026-12-08">8 de diciembre de 2026</time> · <a href="#bitacora">Ver bitácora de novedades</a></p>
 </div>
 
 <!-- ============ ÍNDICE GENERAL ============ -->
@@ -220,6 +241,24 @@ footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);font-si
     <a class="index-card" href="#cap16"><span class="n">Capítulo 16</span><strong>Tareas programadas</strong><span class="d">Trabajo que se hace solo, con horario.</span></a>
     <a class="index-card" href="#cap17"><span class="n">Capítulo 17</span><strong>Seguridad en el nivel 2</strong><span class="d">Permisos mínimos y cómo revertir.</span></a>
     <a class="index-card" href="#cap18"><span class="n">Capítulo 18</span><strong>Conectar Claude con tu GitHub</strong><span class="d">Que Claude publique y actualice tus repositorios.</span></a>
+  </div>
+
+  <h3 class="index-part">Parte III · Claude como estudio de producción</h3>
+  <div class="index-grid">
+    <a class="index-card" href="#intro3"><span class="n">Introducción</span><strong>Qué hay de nuevo</strong><span class="d">Las novedades de septiembre a diciembre de 2026.</span></a>
+    <a class="index-card" href="#cap19"><span class="n">Capítulo 19</span><strong>Los nuevos tipos de artefacto</strong><span class="d">Docs, Slides, Design, Sheets, Whiteboards, Data y Motion.</span></a>
+    <a class="index-card" href="#cap20"><span class="n">Capítulo 20</span><strong>Artefactos que se instalan como apps</strong><span class="d">Tus herramientas con ícono y ventana propios.</span></a>
+    <a class="index-card" href="#cap21"><span class="n">Capítulo 21</span><strong>Claude dentro de Google Workspace</strong><span class="d">Docs, Sheets y Slides con Claude al lado.</span></a>
+    <a class="index-card" href="#cap22"><span class="n">Capítulo 22</span><strong>Habilidades a fondo</strong><span class="d">Crear, grabar, probar y mejorar skills.</span></a>
+    <a class="index-card" href="#cap23"><span class="n">Capítulo 23</span><strong>Laboratorio de habilidades</strong><span class="d">Habilidades sugeridas para docentes, listas para crear.</span></a>
+    <a class="index-card" href="#cap24"><span class="n">Capítulo 24</span><strong>Agentes y nuevas formas de usar Claude</strong><span class="d">Duet, Meetings, Tag, Apple Watch y más.</span></a>
+    <a class="index-card" href="#cap25"><span class="n">Capítulo 25</span><strong>Elegir modelo y esfuerzo</strong><span class="d">Qué modelo usar para cada tarea.</span></a>
+    <a class="index-card" href="#cap26"><span class="n">Capítulo 26</span><strong>Una guía que se actualiza sola</strong><span class="d">Habilidad + tarea programada + GitHub.</span></a>
+  </div>
+
+  <h3 class="index-part">Complementos</h3>
+  <div class="index-grid">
+    <a class="index-card" href="#bitacora"><span class="n">Bitácora</span><strong>Bitácora de novedades</strong><span class="d">Registro semanal de cambios en Claude y en esta guía.</span></a>
     <a class="index-card" href="#apendices"><span class="n">Apéndices</span><strong>Herramientas de consulta</strong><span class="d">Checklist, glosario, recursos y reto final.</span></a>
   </div>
 </section>
@@ -1337,6 +1376,461 @@ Formato: [lista, tabla, correo, código…]</div>
   </div>
 </section>
 
+<!-- ================================================= -->
+<!-- ================ PARTE III · NIVEL 3 ============= -->
+<!-- ================================================= -->
+<div class="part-divider" id="parte3">
+  <span class="kicker">Parte III · Nivel 3</span>
+  <h2>Claude como estudio de producción</h2>
+  <p>Documentos, presentaciones, hojas, tableros y aplicaciones que se editan, se comparten y se actualizan; habilidades que capturan tu forma de trabajar; agentes que trabajan mientras no estás.</p>
+</div>
+
+<section class="chapter" id="intro3" style="border-top:none;margin-top:16px">
+  <span class="chap-num">Introducción al nivel 3</span>
+  <h2>Qué hay de nuevo</h2>
+  <p class="lead">Entre septiembre y diciembre de 2026, Claude dejó de ser solo un chat que entrega texto o archivos sueltos: ahora produce piezas terminadas que viven en tu cuenta, se editan a mano o con Claude, se exportan a los formatos de siempre y hasta se instalan como aplicaciones.</p>
+  <table>
+    <tr><th>Fecha</th><th>Novedad</th><th>Disponibilidad</th></tr>
+    <tr><td>16 sep 2026</td><td>El chat y el trabajo con archivos y tareas se unen en una sola experiencia. Llegan <strong>Claude Docs</strong> y <strong>Claude Slides</strong>; <strong>Claude Design</strong> entra a las conversaciones.</td><td>Planes de pago (beta en ese momento)</td></tr>
+    <tr><td>6 oct 2026</td><td><strong>Claude para Google Workspace</strong>: Claude en una barra lateral de Docs, Sheets y Slides, y conectores para editar esos archivos desde el chat.</td><td><span class="badge beta">beta</span> Pro, Max, Ultra, Team, Enterprise</td></tr>
+    <tr><td>8 oct 2026</td><td>Docs, Slides y Design salen de beta. Llegan <strong>Dashboards</strong> (hoy Claude Data) y <strong>Claude Motion</strong>.</td><td><span class="badge free">todos los planes</span> Docs, Slides, Design</td></tr>
+    <tr><td>21 oct 2026</td><td><strong>Claude Duet</strong>, un agente proactivo en app propia.</td><td><span class="badge beta">vista previa</span> lista de espera, algunos países</td></tr>
+    <tr><td>10–11 nov 2026</td><td><strong>Claude Sheets</strong> y <strong>Claude Whiteboards</strong>; Dashboards pasa a llamarse <strong>Claude Data</strong>.</td><td><span class="badge beta">beta</span> planes de pago</td></tr>
+    <tr><td>12 nov 2026</td><td><strong>Claude Meetings</strong>: Claude como participante en Google Meet.</td><td><span class="badge beta">beta</span> Team, Enterprise</td></tr>
+    <tr><td>24 nov 2026</td><td><strong>Instalar artefactos como apps</strong> de escritorio; <strong>enviar y guardar archivos</strong> en apps conectadas.</td><td><span class="badge beta">beta</span> apps: todos los planes; archivos: Pro, Max, Ultra</td></tr>
+    <tr><td>1 dic 2026</td><td>Claude en el <strong>Apple Watch</strong> (voz) y tiempo de uso en el resumen mensual.</td><td><span class="badge free">todos los planes</span></td></tr>
+  </table>
+  <div class="box note"><span class="label">Fuentes y vigencia</span>
+    <p>Datos verificados el 8 de diciembre de 2026 en las notas de versión y artículos oficiales (<a href="https://support.claude.com/es/articles/12138966-notas-de-la-version" target="_blank" rel="noopener">notas de la versión</a>, <a href="https://claude.com/changelog" target="_blank" rel="noopener">changelog</a>). Lo marcado como <span class="badge beta">beta</span> puede cambiar de nombre, de plan o de comportamiento. La <a href="#bitacora">bitácora</a> se actualiza cada semana.</p>
+  </div>
+  <p>Este nivel supone que dominas las Partes I y II. Aquí aprenderás a elegir el <strong>formato de salida</strong> correcto, a <strong>capturar tus procesos</strong> en habilidades y a <strong>delegar trabajo continuo</strong>.</p>
+</section>
+
+<!-- ============ CAPÍTULO 19 ============ -->
+<section class="chapter" id="cap19">
+  <span class="chap-num">Capítulo 19</span>
+  <h2>Los nuevos tipos de artefacto</h2>
+  <div class="box objectives"><span class="label">Objetivos</span>
+    <ul>
+      <li>Conocer los siete tipos de artefacto y para qué sirve cada uno.</li>
+      <li>Pedir el tipo correcto según lo que vas a hacer con el resultado.</li>
+      <li>Exportar y compartir sin quedar "atrapado" en Claude.</li>
+    </ul>
+  </div>
+
+  <h3>19.1 De archivo suelto a artefacto vivo</h3>
+  <p>Un <strong>artefacto</strong> es algo que Claude crea y que tú sigues trabajando: lo editas directamente, se lo pasas a otros, le pides cambios a Claude y lo exportas cuando lo necesitas. A diferencia de un archivo descargado, vive en tu cuenta con un enlace propio (privado hasta que decidas compartirlo) y se abre también desde el celular.</p>
+
+  <h3>19.2 Los siete tipos</h3>
+  <table>
+    <tr><th>Tipo</th><th>Úsalo para</th><th>Se exporta a</th><th>Plan</th></tr>
+    <tr><td><strong>Docs</strong></td><td>Guías, planes de curso, informes, cartas, actas: texto que se edita y se comenta.</td><td>Word, PDF</td><td><span class="badge free">todos</span></td></tr>
+    <tr><td><strong>Slides</strong></td><td>Presentaciones de clase, ponencias, sustentaciones.</td><td>PowerPoint, PDF</td><td><span class="badge free">todos</span></td></tr>
+    <tr><td><strong>Design</strong></td><td>Afiches, infografías, pantallas de una app, piezas para imprimir.</td><td>PDF, imagen</td><td><span class="badge free">todos</span></td></tr>
+    <tr><td><strong>Sheets</strong></td><td>Planillas de notas, presupuestos, bases de datos con fórmulas y varias pestañas.</td><td>Excel</td><td><span class="badge beta">beta</span> pago</td></tr>
+    <tr><td><strong>Whiteboards</strong></td><td>Lluvias de ideas, mapas conceptuales, planeación con notas adhesivas.</td><td>—</td><td><span class="badge beta">beta</span> pago</td></tr>
+    <tr><td><strong>Data</strong></td><td>Tableros de indicadores conectados a fuentes de datos, que se mantienen al día.</td><td>—</td><td>pago</td></tr>
+    <tr><td><strong>Motion</strong></td><td>Animaciones explicativas cortas.</td><td>Video</td><td><span class="badge beta">beta</span> Team, Enterprise</td></tr>
+  </table>
+  <p>Cuando ningún tipo encaja (un simulador, una calculadora, un juego de repaso), pide un <strong>artefacto personalizado</strong>: una página interactiva hecha a la medida.</p>
+
+  <h3>19.3 Cómo pedirlos</h3>
+  <p>No necesitas comandos especiales. Basta con describir lo que quieres; si hay ambigüedad, nombra el tipo:</p>
+  <div class="prompt">Haz una presentación (Slides) de 12 diapositivas para introducir derivadas parciales en un curso universitario: motivación con un mapa de temperaturas, definición, interpretación geométrica, dos ejemplos resueltos y un ejercicio para la clase. Usa un estilo sobrio, con fórmulas grandes y legibles.</div>
+  <div class="prompt">Crea una hoja (Sheets) para las notas de mi curso: una pestaña por corte, pesos 30-30-40, columna de definitiva con fórmula, formato condicional en rojo para notas menores a 3,0 y una pestaña de resumen con promedio y porcentaje de aprobación.</div>
+  <div class="prompt">Abre un tablero (Whiteboard) con las ideas que te pego abajo para el proyecto de aula. Agrúpalas por temas y propón un cronograma de cuatro semanas en una columna aparte.</div>
+
+  <h3>19.4 Editar con tus manos o con Claude</h3>
+  <ul>
+    <li><strong>Edición directa:</strong> cambia un título, mueve una diapositiva o corrige una celda tú mismo, como en cualquier editor.</li>
+    <li><strong>Edición con Claude:</strong> "En la diapositiva 5, reemplaza el ejemplo por uno con un paraboloide", "añade una pestaña con la lista de asistencia".</li>
+    <li><strong>Sistema de diseño:</strong> guarda una vez tus colores, tipografías y logos; Claude los aplica a nuevas presentaciones y diseños. Pide: "Crea un sistema de diseño con estos colores institucionales".</li>
+  </ul>
+  <div class="box note"><span class="label">Privacidad al compartir</span><p>Los artefactos empiezan siendo privados. Antes de compartir uno con estudiantes, revisa que no contenga notas, documentos o correos de personas identificables.</p></div>
+
+  <div class="exercise">
+    <h4>Ejercicio 19.1 — El tipo correcto</h4>
+    <p>¿Qué tipo de artefacto pedirías para: (a) el programa del curso que comentarán tus colegas; (b) la sustentación de un proyecto; (c) el seguimiento de entregas de 40 estudiantes; (d) un afiche para una feria de matemáticas; (e) un simulador del plano tangente?</p>
+    <details><summary>Solución</summary>
+      <p>(a) Docs. (b) Slides. (c) Sheets. (d) Design. (e) Artefacto personalizado (página interactiva).</p>
+    </details>
+  </div>
+  <div class="exercise">
+    <h4>Ejercicio 19.2 — De la conversación a la presentación</h4>
+    <p>Toma una clase que ya diste (notas, fotos del tablero o un PDF). Pide a Claude unas Slides a partir de ese material, edita tú dos diapositivas a mano y pide a Claude otras dos modificaciones. Exporta a PowerPoint.</p>
+    <details><summary>Qué observar</summary>
+      <p>Las ediciones manuales y las de Claude conviven en el mismo artefacto. Si un cambio de Claude no te gusta, puedes pedirle que lo deshaga o volver a una versión anterior.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ CAPÍTULO 20 ============ -->
+<section class="chapter" id="cap20">
+  <span class="chap-num">Capítulo 20</span>
+  <h2>Artefactos que se instalan como apps</h2>
+  <div class="box objectives"><span class="label">Objetivos</span>
+    <ul>
+      <li>Convertir una herramienta hecha con Claude en una app de escritorio.</li>
+      <li>Entender los permisos que pide una app instalada.</li>
+    </ul>
+  </div>
+  <p>Desde el 24 de noviembre de 2026, un artefacto personalizado se puede instalar como aplicación en tu computador: tiene su propio ícono, se abre en su propia ventana y, con tu permiso, puede usar funciones del sistema como notificaciones, atajos de teclado o un ícono en la barra de menú. <span class="badge beta">beta</span> en todos los planes; requiere la app de escritorio actualizada.</p>
+
+  <h3>20.1 Paso a paso</h3>
+  <ol class="steps">
+    <li><strong>Describe la herramienta.</strong> Por ejemplo: "Hazme un cronómetro de clase con bloques de actividad (explicación 15 min, trabajo en grupos 20 min, cierre 10 min), que suene al cambiar de bloque".</li>
+    <li><strong>Pruébala como artefacto</strong> dentro de Claude y pide los ajustes que necesites.</li>
+    <li><strong>Instálala:</strong> en la app de escritorio, abre el artefacto y elige <em>Compartir → Instalar como app</em>.</li>
+    <li><strong>Concede solo los permisos necesarios</strong> cuando la app los pida.</li>
+    <li><strong>Ábrela</strong> desde el menú de aplicaciones como cualquier otro programa. Para quitarla, desinstálala como cualquier app.</li>
+  </ol>
+  <div class="box note"><span class="label">Limitaciones actuales</span><p>Los artefactos hechos con plantilla (Docs, Slides, Sheets) no se instalan como apps; esta función es para herramientas personalizadas. Detalles en <a href="https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app" target="_blank" rel="noopener">Install an artifact as an app</a>.</p></div>
+
+  <h3>20.2 Ideas para el aula</h3>
+  <ul>
+    <li>Cronómetro de clase por bloques.</li>
+    <li>Sorteador de estudiantes para participar (con la lista guardada solo en tu equipo).</li>
+    <li>Calculadora de notas definitivas con los pesos de tu curso.</li>
+    <li>Generador rápido de ejercicios con valores aleatorios para proyectar.</li>
+  </ul>
+
+  <div class="exercise">
+    <h4>Ejercicio 20.1 — Tu primera app</h4>
+    <p>Crea y desinstala una app sencilla (por ejemplo, el cronómetro de clase). Anota qué permisos pidió y cuáles aceptaste.</p>
+    <details><summary>Criterio</summary>
+      <p>Una app de cronómetro necesita, como mucho, notificaciones. Si una herramienta simple pide más permisos de los que su función justifica, recházalos y pide a Claude que la ajuste.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ CAPÍTULO 21 ============ -->
+<section class="chapter" id="cap21">
+  <span class="chap-num">Capítulo 21</span>
+  <h2>Claude dentro de Google Workspace</h2>
+  <div class="box objectives"><span class="label">Objetivos</span>
+    <ul>
+      <li>Usar Claude en la barra lateral de Google Docs, Sheets y Slides.</li>
+      <li>Distinguir el complemento (add-on) de los conectores.</li>
+      <li>Enviar y traer archivos de tus apps conectadas.</li>
+    </ul>
+  </div>
+
+  <h3>21.1 Dos caminos que se complementan</h3>
+  <table>
+    <tr><th></th><th>Complemento en Google</th><th>Conectores en Claude</th></tr>
+    <tr><td>Dónde empiezas</td><td>En el archivo abierto de Google</td><td>En la conversación con Claude</td></tr>
+    <tr><td>Qué hace</td><td>Lee el archivo y la selección; propone cambios en el mismo archivo</td><td>Crea y edita archivos de Google desde el chat</td></tr>
+    <tr><td>Control</td><td>Modo "preguntar antes de editar": apruebas cada cambio</td><td>Los cambios quedan en el historial de versiones de Google</td></tr>
+  </table>
+  <p>Disponible <span class="badge beta">beta</span> en Pro, Max, Ultra, Team y Enterprise. Necesitas una cuenta de Google con permiso para instalar aplicaciones de Google Workspace Marketplace: en cuentas institucionales, el administrador puede tenerlo bloqueado.</p>
+
+  <h3>21.2 Instalar el complemento</h3>
+  <ol class="steps">
+    <li>Abre un documento de Google y ve a <em>Extensiones → Complementos → Descargar complementos</em>.</li>
+    <li>Busca <strong>Claude</strong> y verifica que el editor sea Anthropic.</li>
+    <li>Instálalo, autoriza los permisos e inicia sesión con tu cuenta de Claude.</li>
+    <li>Abre la barra lateral desde <em>Extensiones → Claude</em>.</li>
+  </ol>
+  <p>Guía oficial: <a href="https://support.claude.com/es/articles/16951679-usa-claude-en-google-docs-sheets-y-slides" target="_blank" rel="noopener">Usa Claude en Google Docs, Sheets y Slides</a>.</p>
+
+  <h3>21.3 Ejemplos</h3>
+  <div class="prompt">(En Google Sheets, con la planilla de notas abierta) Revisa las fórmulas de la columna de definitiva, dime si alguna está mal y corrígela. Luego resalta a los estudiantes en riesgo de perder.</div>
+  <div class="prompt">(En Google Docs) Convierte la sección seleccionada en una rúbrica de cuatro niveles en tabla, manteniendo los criterios que ya escribí.</div>
+  <div class="prompt">(En Google Slides) Revisa la presentación: unifica el tamaño de los títulos y propón una diapositiva de cierre con tres preguntas de reflexión.</div>
+
+  <h3>21.4 Enviar y guardar archivos en apps conectadas</h3>
+  <p>Claude puede enviar un archivo a una app que hayas conectado (por ejemplo, guardar en tu nube la presentación que acaba de hacer) o traer un archivo que esa app ofrezca para trabajar sobre él. <span class="badge beta">beta</span>, en despliegue gradual en Pro, Max y Ultra.</p>
+  <div class="prompt">Guarda el PDF del taller que acabamos de hacer en la carpeta "Cálculo Multivariado / Talleres" de mi Drive.</div>
+  <p>Más información: <a href="https://support.claude.com/es/articles/18534325-enviar-archivos-a-aplicaciones-conectadas-y-guardar-archivos-de-ellas" target="_blank" rel="noopener">Enviar archivos a aplicaciones conectadas</a>.</p>
+
+  <div class="exercise">
+    <h4>Ejercicio 21.1 — Revisión asistida</h4>
+    <p>En una hoja de Google con datos reales (anonimizados), pide a Claude desde la barra lateral que encuentre errores de fórmulas. Aprueba solo los cambios que entiendas.</p>
+    <details><summary>Buena práctica</summary>
+      <p>Si no entiendes un cambio propuesto, pregunta "¿por qué?" antes de aprobarlo. El historial de versiones de Google te permite volver atrás si algo sale mal.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ CAPÍTULO 22 ============ -->
+<section class="chapter" id="cap22">
+  <span class="chap-num">Capítulo 22</span>
+  <h2>Habilidades a fondo</h2>
+  <div class="box objectives"><span class="label">Objetivos</span>
+    <ul>
+      <li>Entender cómo está hecha una habilidad (skill) y cuándo se activa.</li>
+      <li>Crear habilidades conversando, grabando la pantalla o escribiéndolas.</li>
+      <li>Probarlas y mejorarlas.</li>
+    </ul>
+  </div>
+
+  <h3>22.1 Qué es una habilidad</h3>
+  <p>Una habilidad es una carpeta con instrucciones (un archivo <code>SKILL.md</code>) y, si hace falta, plantillas, ejemplos o scripts. Claude ve siempre el <strong>nombre</strong> y la <strong>descripción</strong> de tus habilidades; cuando una tarea coincide con la descripción, carga las instrucciones completas y las sigue. También puedes llamarla directamente por su nombre.</p>
+  <div class="prompt">---
+name: taller-semanal
+description: Crea el taller semanal de un curso de matemáticas con mi formato (objetivo, 6 ejercicios graduados, un problema de aplicación y soluciones aparte). Úsala cuando pida un taller, una guía de ejercicios o práctica de la semana.
+---
+
+# Taller semanal
+
+1. Pregunta el curso, el tema y la semana si no los di.
+2. Estructura fija:
+   - Encabezado: curso, semana, tema, objetivo de aprendizaje.
+   - 6 ejercicios de dificultad creciente (2 básicos, 2 intermedios, 2 retadores).
+   - 1 problema de aplicación con contexto colombiano.
+   - Soluciones paso a paso en una sección aparte al final.
+3. Notación: vectores en negrita, derivadas parciales con ∂, unidades del SI.
+4. Revisa cada solución resolviéndola de nuevo antes de entregar.
+5. Entrega como documento (Docs) salvo que pida PDF o Word.</div>
+  <p>La <strong>descripción</strong> es la parte más importante: dice <em>qué hace</em> y <em>cuándo usarla</em>. Si es vaga, la habilidad no se activará cuando debe.</p>
+
+  <h3>22.2 Activar las habilidades</h3>
+  <ol class="steps">
+    <li>Las habilidades se ejecutan en el entorno de código de Claude: en <em>Configuración → Capacidades</em>, activa <strong>Crear y editar archivos</strong> (en algunas versiones: "Ejecución de código y creación de archivos").</li>
+    <li>Abre <em>Personalizar → Habilidades</em> para ver tus habilidades, activar o desactivar cada una y explorar el directorio.</li>
+    <li>En planes Team y Enterprise, un propietario de la organización debe tenerlas habilitadas.</li>
+  </ol>
+
+  <h3>22.3 Tres maneras de crear una habilidad</h3>
+  <h4>A. Conversando (la más fácil)</h4>
+  <div class="prompt">Quiero crear una habilidad para preparar las guías de laboratorio de física. Te voy a mostrar dos guías que me gustan; hazme las preguntas que necesites sobre mi formato y luego propónme la habilidad.</div>
+  <p>Claude te mostrará una tarjeta de propuesta: revisa nombre, descripción e instrucciones y pulsa <strong>Guardar</strong>.</p>
+  <h4>B. Desde un trabajo ya hecho</h4>
+  <div class="prompt">El taller que acabamos de ajustar quedó exactamente como lo quiero. Conviértelo en una habilidad reutilizable con todo lo que corregimos.</div>
+  <h4>C. Grabando la pantalla</h4>
+  <p>Puedes grabarte haciendo una tarea (pantalla, clics y voz) y Claude propone una habilidad a partir de lo que observa. Detalles: <a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills" target="_blank" rel="noopener">How to create custom skills</a>.</p>
+
+  <h3>22.4 Probar y mejorar</h3>
+  <ul>
+    <li><strong>Prueba de activación:</strong> en una conversación nueva, pide la tarea con palabras distintas a las de la descripción. ¿Se activó?</li>
+    <li><strong>Prueba de calidad:</strong> compara el resultado con uno hecho a mano.</li>
+    <li><strong>Mejora la habilidad, no el resultado:</strong> "Actualiza la habilidad taller-semanal para que el problema de aplicación use siempre datos reales con su fuente".</li>
+    <li><strong>Una habilidad, un trabajo:</strong> si una habilidad hace demasiadas cosas, divídela.</li>
+  </ul>
+  <div class="box note"><span class="label">Habilidades de terceros</span><p>Una habilidad son instrucciones que Claude seguirá. Instala solo habilidades de fuentes confiables y lee su contenido antes de activarlas.</p></div>
+
+  <div class="exercise">
+    <h4>Ejercicio 22.1 — Escribe la descripción</h4>
+    <p>Mejora esta descripción: <code>description: ayuda con exámenes</code>.</p>
+    <details><summary>Solución propuesta</summary>
+      <div class="prompt">description: Crea exámenes de matemáticas universitarias con varias versiones equivalentes (mismos temas, distintos valores), clave de respuestas y tabla de especificaciones. Úsala cuando pida un parcial, quiz, examen o versiones de una evaluación.</div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ CAPÍTULO 23 ============ -->
+<section class="chapter" id="cap23">
+  <span class="chap-num">Capítulo 23</span>
+  <h2>Laboratorio de habilidades</h2>
+  <p class="lead">Un catálogo de habilidades pensadas para docentes de matemáticas, con lo que hacen, cuándo se activan y el prompt para crearlas. Elige una, créala, pruébala una semana y mejórala.</p>
+
+  <h3>23.1 Habilidades incluidas que vale la pena conocer</h3>
+  <table>
+    <tr><th>Habilidad</th><th>Para qué</th></tr>
+    <tr><td>Documentos Word, Excel, PowerPoint y PDF</td><td>Crear o editar archivos en esos formatos cuando los pides explícitamente.</td></tr>
+    <tr><td>Creador de habilidades (skill-creator)</td><td>Diseñar, probar y afinar tus propias habilidades: "Usa el creador de habilidades para ayudarme a crear…".</td></tr>
+  </table>
+  <p>Para descubrir más: <em>Personalizar → Habilidades → Explorar</em>, o pregunta: <code>¿Qué habilidades tengo activas y cuál me sirve para preparar evaluaciones?</code></p>
+
+  <h3>23.2 Catálogo sugerido para docentes</h3>
+
+  <div class="skill-card">
+    <h4>taller-semanal</h4>
+    <p class="when">Se activa al pedir un taller, guía de ejercicios o práctica.</p>
+    <p>Genera talleres con tu formato fijo, ejercicios graduados y soluciones aparte. Plantilla completa en la sección 22.1.</p>
+  </div>
+
+  <div class="skill-card">
+    <h4>banco-preguntas-moodle</h4>
+    <p class="when">Se activa al pedir preguntas para Moodle, un quiz o un banco de preguntas.</p>
+    <p>Produce preguntas en formato GIFT o XML de Moodle, con retroalimentación por opción, variantes numéricas y preguntas que exigen interpretar y justificar, no solo calcular.</p>
+    <div class="prompt">Crea una habilidad "banco-preguntas-moodle" que genere preguntas de razonamiento cuantitativo en formato GIFT listo para importar en Moodle. Cada pregunta: contexto real, 4 opciones con distractores basados en errores frecuentes, retroalimentación para cada opción y categoría por tema. Incluye al menos un 30 % de preguntas que pidan interpretar gráficas o tablas. Antes de entregar, valida que el archivo GIFT no tenga errores de sintaxis.</div>
+  </div>
+
+  <div class="skill-card">
+    <h4>retroalimentacion-rubrica</h4>
+    <p class="when">Se activa al pedir revisar o retroalimentar un trabajo de estudiante.</p>
+    <p>Aplica tu rúbrica, señala fortalezas y mejoras concretas, y redacta el comentario en tono motivador sin poner la nota final (esa la decides tú).</p>
+    <div class="prompt">Crea una habilidad "retroalimentacion-rubrica" con esta rúbrica [pega la rúbrica]. Para cada trabajo: nivel sugerido por criterio con evidencia citada del texto, 3 fortalezas, 3 mejoras accionables y un comentario de máximo 120 palabras en segunda persona. Nunca asignes la nota final; márcala como "a decidir por el docente".</div>
+  </div>
+
+  <div class="skill-card">
+    <h4>videoclase-manim</h4>
+    <p class="when">Se activa al pedir un video, guion o libreto de clase.</p>
+    <p>Produce guion, libreto para narrar y escenas en Manim con un estilo visual constante, para videoclases cortas.</p>
+    <div class="prompt">Crea una habilidad "videoclase-manim" para videos de 5 a 8 minutos: guion por escenas, libreto para narrar con tiempos, código Manim por escena con mi paleta de colores [colores] y una portada. Verifica que cada escena se renderice sin errores antes de entregar.</div>
+  </div>
+
+  <div class="skill-card">
+    <h4>applet-html-matematicas</h4>
+    <p class="when">Se activa al pedir un applet, simulador o material interactivo.</p>
+    <p>Crea páginas HTML interactivas de un solo archivo, accesibles en celular y listas para GitHub Pages.</p>
+    <div class="prompt">Crea una habilidad "applet-html-matematicas": cada applet en un solo index.html, sin dependencias salvo bibliotecas de un CDN con versión fija, con controles deslizantes, explicación breve, 3 preguntas guía para el estudiante y modo oscuro. Pruébalo en tamaño de celular antes de entregar.</div>
+  </div>
+
+  <div class="skill-card">
+    <h4>comunicado-institucional</h4>
+    <p class="when">Se activa al pedir una circular, comunicado o mensaje a padres.</p>
+    <p>Redacta comunicados con el tono, el encabezado y la firma de tu institución, en versión larga (circular) y corta (WhatsApp).</p>
+    <div class="prompt">Crea una habilidad "comunicado-institucional" con este encabezado y firma [pegar]. Cada comunicado: asunto, cuerpo de máximo 200 palabras, fecha y responsable, y una versión de 3 líneas para WhatsApp. Lenguaje claro, respetuoso y sin tecnicismos.</div>
+  </div>
+
+  <div class="skill-card">
+    <h4>planteamiento-problemas</h4>
+    <p class="when">Se activa al pedir actividades donde los estudiantes inventen o reformulen problemas.</p>
+    <p>Diseña actividades de planteamiento de problemas (problem posing): situaciones abiertas, consignas para crear o modificar problemas y criterios para valorar lo que los estudiantes proponen.</p>
+    <div class="prompt">Crea una habilidad "planteamiento-problemas" que, a partir de un tema y un nivel, diseñe: una situación de partida, tres consignas (crear un problema, cambiar una condición, formular una pregunta más difícil), ejemplos de respuestas esperadas y una rúbrica para valorar originalidad, pertinencia y complejidad de los problemas creados.</div>
+  </div>
+
+  <div class="skill-card">
+    <h4>novedades-claude-guia</h4>
+    <p class="when">Se ejecuta cada semana como tarea programada (capítulo 26).</p>
+    <p>Revisa las novedades oficiales de Claude, actualiza esta guía y su bitácora en GitHub, y te notifica un resumen.</p>
+  </div>
+
+  <h3>23.3 Método para explorar una habilidad nueva</h3>
+  <ol class="steps">
+    <li><strong>Elige</strong> una tarea que hagas al menos cada dos semanas.</li>
+    <li><strong>Hazla una vez</strong> con Claude, ajustando hasta quedar satisfecho.</li>
+    <li><strong>Conviértela</strong> en habilidad con el prompt de su tarjeta o desde la conversación.</li>
+    <li><strong>Úsala tres veces</strong> en conversaciones nuevas y anota qué corregiste.</li>
+    <li><strong>Actualízala</strong> con esas correcciones. Repite hasta que no tengas que corregir nada.</li>
+  </ol>
+
+  <div class="exercise">
+    <h4>Ejercicio 23.1 — Tu catálogo personal</h4>
+    <p>Haz una lista de 10 tareas que repites en el semestre. Marca las tres que más tiempo te toman y crea una habilidad para la primera.</p>
+    <details><summary>Pista</summary>
+      <p>Las mejores candidatas tienen formato fijo, se repiten y te obligan a explicar siempre lo mismo. Las tareas que cambian mucho cada vez se benefician menos.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ CAPÍTULO 24 ============ -->
+<section class="chapter" id="cap24">
+  <span class="chap-num">Capítulo 24</span>
+  <h2>Agentes y nuevas formas de usar Claude</h2>
+  <div class="box objectives"><span class="label">Objetivos</span>
+    <ul>
+      <li>Conocer las nuevas superficies de Claude y su disponibilidad real.</li>
+      <li>Decidir cuáles te sirven hoy y cuáles conviene vigilar.</li>
+    </ul>
+  </div>
+  <table>
+    <tr><th>Superficie</th><th>Qué hace</th><th>Disponibilidad</th></tr>
+    <tr><td><strong>Claude Duet</strong></td><td>Agente proactivo al que le escribes como a un colega: cada mañana te resume lo que requiere tu atención, hace tareas mientras no estás y consulta antes de actuar. Usa tu memoria, habilidades y conectores, y trabaja en un computador en la nube.</td><td><span class="badge beta">vista previa</span> lista de espera; Pro, Max, Ultra; en algunos países (Estados Unidos, India, Indonesia, Brasil y Japón al momento de escribir)</td></tr>
+    <tr><td><strong>Claude Meetings</strong></td><td>Claude entra a una llamada de Google Meet como participante visible: toma notas, responde preguntas y crea documentos, tableros o diapositivas durante la reunión.</td><td><span class="badge beta">beta</span> Team, Enterprise</td></tr>
+    <tr><td><strong>Claude Tag</strong></td><td>Mencionas a Claude en Slack y le delegas tareas.</td><td>Team, Enterprise</td></tr>
+    <tr><td><strong>Apple Watch</strong></td><td>Conversaciones por voz desde el reloj.</td><td><span class="badge free">todos los planes</span> watchOS 26+</td></tr>
+    <tr><td><strong>Resumen mensual</strong></td><td>En <em>Configuración → Reflexionar</em> (Reflect): un resumen de tu mes con Claude, ahora con tiempo estimado de uso.</td><td><span class="badge free">todos los planes</span></td></tr>
+    <tr><td><strong>Claude Science</strong></td><td>Entorno de investigación para científicos.</td><td>Planes de pago</td></tr>
+  </table>
+  <div class="box note"><span class="label">¿Qué usar desde Colombia hoy?</span><p>Con un plan individual, lo más útil del nivel 3 son los artefactos, Google Workspace, las habilidades y las tareas programadas. Duet aún no está abierto en Colombia y Meetings requiere plan Team o Enterprise; la bitácora te avisará cuando cambie.</p></div>
+
+  <h3>24.1 Delegar a un agente: reglas de oro</h3>
+  <ul>
+    <li><strong>Objetivo y límite claros:</strong> "Prepara borradores de respuesta; no envíes nada".</li>
+    <li><strong>Puntos de control:</strong> pide que te consulte antes de acciones irreversibles.</li>
+    <li><strong>Revisión periódica:</strong> revisa lo que hizo al menos al principio, aunque todo parezca bien.</li>
+  </ul>
+
+  <div class="exercise">
+    <h4>Ejercicio 24.1 — ¿Hoy o mañana?</h4>
+    <p>Clasifica cada superficie de la tabla en "la uso hoy", "la pruebo cuando esté disponible" o "no la necesito", según tu plan y tu trabajo.</p>
+  </div>
+</section>
+
+<!-- ============ CAPÍTULO 25 ============ -->
+<section class="chapter" id="cap25">
+  <span class="chap-num">Capítulo 25</span>
+  <h2>Elegir modelo y esfuerzo</h2>
+  <p class="lead">Claude no es un solo modelo: hay varios, con distinto equilibrio entre profundidad, velocidad y costo de uso.</p>
+  <table>
+    <tr><th>Familia</th><th>Cuándo elegirla</th></tr>
+    <tr><td><strong>Haiku</strong></td><td>Tareas rápidas y repetitivas: clasificar, resumir correos, reformatear.</td></tr>
+    <tr><td><strong>Sonnet</strong></td><td>El trabajo diario: redactar, analizar, programar con buena velocidad.</td></tr>
+    <tr><td><strong>Opus</strong></td><td>Problemas complejos, documentos largos, razonamiento cuidadoso y tareas de muchos pasos.</td></tr>
+    <tr><td><strong>Fable</strong> (nivel Mythos)</td><td>Lo más exigente en código y trabajo de conocimiento. En algunos planes se paga con créditos de uso.</td></tr>
+  </table>
+  <p>Las versiones cambian con frecuencia (al escribir esto, la generación 5.5 de Opus, Sonnet y Haiku, y Fable 5.1). Consulta el selector de modelos de la app y la <a href="#bitacora">bitácora</a>.</p>
+  <h3>25.1 Reglas prácticas</h3>
+  <ul>
+    <li>Empieza con el modelo por defecto. Cambia a uno más potente solo si el resultado no alcanza.</li>
+    <li>Para tareas programadas o repetitivas, un modelo más ligero suele bastar y consume menos.</li>
+    <li>Más esfuerzo de razonamiento mejora problemas difíciles, pero tarda más: úsalo para demostraciones, análisis o diseño de evaluaciones.</li>
+  </ul>
+  <div class="exercise">
+    <h4>Ejercicio 25.1 — Compara</h4>
+    <p>Pide la misma demostración (por ejemplo, la regla de la cadena para funciones de dos variables) con dos modelos distintos. Compara rigor, claridad y tiempo de respuesta.</p>
+  </div>
+</section>
+
+<!-- ============ CAPÍTULO 26 ============ -->
+<section class="chapter" id="cap26">
+  <span class="chap-num">Capítulo 26</span>
+  <h2>Una guía que se actualiza sola</h2>
+  <div class="box objectives"><span class="label">Objetivos</span>
+    <ul>
+      <li>Ver un caso real que combina habilidad, tarea programada, búsqueda web y GitHub.</li>
+      <li>Replicar el patrón en tus propios proyectos.</li>
+    </ul>
+  </div>
+  <p>Esta guía usa su propia receta: una <strong>habilidad</strong> describe cómo revisar novedades y actualizar el sitio, y una <strong>tarea programada</strong> la ejecuta cada semana.</p>
+  <div class="flow"><span>1. Busca en fuentes oficiales</span><b>→</b><span>2. Compara con la bitácora</span><b>→</b><span>3. Actualiza capítulos</span><b>→</b><span>4. Sube a GitHub</span><b>→</b><span>5. Te notifica</span></div>
+
+  <h3>26.1 Las piezas</h3>
+  <table>
+    <tr><th>Pieza</th><th>Función</th></tr>
+    <tr><td>Habilidad <code>novedades-claude-guia</code></td><td>El procedimiento: fuentes permitidas, criterios de relevancia, cómo editar la guía, cómo registrar en la bitácora.</td></tr>
+    <tr><td>Tarea programada semanal</td><td>Ejecuta el procedimiento los lunes temprano, sin que tengas que pedirlo.</td></tr>
+    <tr><td>Conexión con GitHub</td><td>Permite subir los cambios al repositorio (capítulo 18).</td></tr>
+    <tr><td>GitHub Pages</td><td>Publica la nueva versión del sitio.</td></tr>
+    <tr><td>Notificación</td><td>Te llega un resumen con lo que cambió, con enlaces a las fuentes.</td></tr>
+  </table>
+
+  <h3>26.2 Reglas que hacen la automatización confiable</h3>
+  <ul>
+    <li><strong>Solo fuentes oficiales</strong> (anthropic.com, claude.com, support.claude.com) para afirmar algo como hecho.</li>
+    <li><strong>Cambios mínimos</strong>: corregir datos desactualizados y añadir lo nuevo, sin reescribir capítulos completos.</li>
+    <li><strong>Todo queda registrado</strong> en la bitácora y en el historial de GitHub, así puedes revertir cualquier semana.</li>
+    <li><strong>Si no hay novedades, no se toca nada</strong> y solo recibes un aviso breve.</li>
+  </ul>
+
+  <h3>26.3 Replícalo</h3>
+  <p>El mismo patrón sirve para muchos proyectos: un sitio de recursos que revisa cada mes si los enlaces siguen funcionando, un banco de preguntas que se amplía cada semana o un resumen semanal de noticias de educación matemática.</p>
+  <div class="prompt">Crea una tarea programada que cada primer lunes del mes revise los enlaces de mi sitio [repositorio], corrija los rotos si encuentra la nueva dirección en la misma fuente, suba los cambios y me notifique la lista de lo que arregló y lo que no pudo arreglar.</div>
+
+  <div class="exercise">
+    <h4>Ejercicio 26.1 — Diseña tu automatización</h4>
+    <p>Elige un proyecto tuyo publicado en GitHub. Define fuente, frecuencia, cambios permitidos, cambios prohibidos y cómo quieres que te notifique.</p>
+    <details><summary>Lista de control</summary>
+      <ul class="checklist">
+        <li>¿Las fuentes son confiables y están escritas en la instrucción?</li>
+        <li>¿Está claro qué NO debe cambiar?</li>
+        <li>¿Queda un registro para revertir?</li>
+        <li>¿La instrucción se entiende sin esta conversación?</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<!-- ============ BITÁCORA ============ -->
+<section class="chapter" id="bitacora">
+  <span class="chap-num">Complemento</span>
+  <h2>Bitácora de novedades</h2>
+  <p class="lead">Registro de las novedades de Claude incorporadas a esta guía, de la más reciente a la más antigua. Se actualiza cada semana de forma automática (capítulo 26).</p>
+  <!-- BITACORA:INICIO (las entradas nuevas se insertan justo debajo de esta línea) -->
+  <div class="log-entry" id="log-2026-12-08">
+    <h4>8 de diciembre de 2026 — Se crea la Parte III</h4>
+    <ul>
+      <li>Nuevos capítulos 19 a 26: tipos de artefacto, apps de escritorio, Google Workspace, habilidades, laboratorio de habilidades, agentes, modelos y automatización de la guía.</li>
+      <li>Novedades incorporadas: Docs, Slides y Design en todos los planes; Sheets, Whiteboards y Data; Motion; instalar artefactos como apps; transferencias de archivos con conectores; Claude para Google Workspace; Claude Duet; Claude Meetings; Apple Watch; resumen mensual.</li>
+      <li>Fuentes: <a href="https://support.claude.com/es/articles/12138966-notas-de-la-version" target="_blank" rel="noopener">notas de la versión</a>, <a href="https://claude.com/changelog" target="_blank" rel="noopener">changelog de Claude</a>.</li>
+    </ul>
+  </div>
+  <!-- BITACORA:FIN -->
+</section>
+
 <!-- ============ APÉNDICES ============ -->
 <section class="chapter" id="apendices">
   <span class="chap-num">Apéndices</span>
@@ -1370,6 +1864,10 @@ Formato: [lista, tabla, correo, código…]</div>
     <tr><td>Habilidad (skill)</td><td>Paquete de instrucciones reutilizable para una tarea que se repite.</td></tr>
     <tr><td>Plugin</td><td>Conjunto de habilidades, conectores y comandos para una tarea o profesión.</td></tr>
     <tr><td>Tarea programada</td><td>Instrucción que Claude ejecuta sola con una frecuencia definida.</td></tr>
+    <tr><td>Tipo de artefacto</td><td>Formato listo para un trabajo concreto: Docs, Slides, Design, Sheets, Whiteboards, Data o Motion.</td></tr>
+    <tr><td>Sistema de diseño</td><td>Colores, tipografías y componentes guardados una vez para que Claude los aplique en nuevas piezas.</td></tr>
+    <tr><td>Agente proactivo</td><td>Asistente que trabaja de forma continua, te avisa de lo que requiere tu atención y consulta antes de actuar.</td></tr>
+    <tr><td>Beta / vista previa</td><td>Función disponible para probar, que todavía puede cambiar o tener limitaciones.</td></tr>
     <tr><td>Repositorio</td><td>Carpeta de un proyecto en GitHub que guarda todos sus archivos y su historial de cambios.</td></tr>
     <tr><td>Commit</td><td>Un cambio guardado en el historial, con un mensaje que explica qué se hizo.</td></tr>
     <tr><td>Push</td><td>Subir a GitHub los commits hechos en tu computador o en el espacio de Claude.</td></tr>
@@ -1387,6 +1885,12 @@ Formato: [lista, tabla, correo, código…]</div>
     <li>Conectores y extensiones: <a href="https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors" target="_blank" rel="noopener">When to use desktop and web connectors</a></li>
     <li>Claude in Chrome: <a href="https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome" target="_blank" rel="noopener">Get started with Claude in Chrome</a></li>
     <li>Tareas programadas: <a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork" target="_blank" rel="noopener">Schedule recurring tasks</a></li>
+    <li>Notas de la versión (español): <a href="https://support.claude.com/es/articles/12138966-notas-de-la-version" target="_blank" rel="noopener">support.claude.com</a></li>
+    <li>Changelog de Claude: <a href="https://claude.com/changelog" target="_blank" rel="noopener">claude.com/changelog</a></li>
+    <li>Artefactos personalizados: <a href="https://academy.claude.com/tutorials/build-custom-artifacts-with-claude" target="_blank" rel="noopener">Claude Academy</a></li>
+    <li>Habilidades: <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Use skills in Claude</a> · <a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills" target="_blank" rel="noopener">How to create custom skills</a></li>
+    <li>Instalar artefactos como apps: <a href="https://claude.com/resources/articles/install-as-app" target="_blank" rel="noopener">anuncio</a></li>
+    <li>Claude Duet: <a href="https://claude.com/resources/articles/claude-duet" target="_blank" rel="noopener">Introducing Claude Duet</a></li>
     <li>Sitio de Anthropic: <a href="https://www.anthropic.com" target="_blank" rel="noopener">anthropic.com</a></li>
   </ul>
 

@@ -32,6 +32,19 @@ Guía práctica en formato libro para usar Claude de forma profesional: fundamen
 17. Seguridad en el nivel 2
 18. Conectar Claude con tu GitHub
 
+### Parte III · Nivel 3: Claude como estudio de producción
+
+19. Los nuevos tipos de artefacto (Docs, Slides, Design, Sheets, Whiteboards, Data, Motion)
+20. Artefactos que se instalan como apps
+21. Claude dentro de Google Workspace
+22. Habilidades a fondo
+23. Laboratorio de habilidades (catálogo sugerido para docentes)
+24. Agentes y nuevas formas de usar Claude
+25. Elegir modelo y esfuerzo
+26. Una guía que se actualiza sola
+
+Complementos: **Bitácora de novedades** (se actualiza cada semana de forma automática) y apéndices.
+
 Apéndices: lista de verificación, glosario, recursos oficiales y reto final.
 
 ## Archivos del repositorio
